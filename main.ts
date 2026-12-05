@@ -7,5 +7,10 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "Judge: BTC reclaims $52,000 in 72 hours — the sub-$46K flush liquidated leveraged longs; spot bids absorb the dip.";
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY + "\n", "utf8");
+// The sprint grader reads exactly one file: /output/entry.txt.
+// Assemble the payload here so the call text above stays untouched,
+// then flush it as UTF-8 with a single trailing newline.
+const outDir = "/output";
+const payload = [ENTRY, ""].join("\n");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(`${outDir}/entry.txt`, payload, "utf8");

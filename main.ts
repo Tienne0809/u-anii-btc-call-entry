@@ -9,18 +9,18 @@ const REASON =
   "the sub-$46K flush liquidated leveraged longs; spot bids absorb the dip.";
 const ENTRY = `${VERDICT} — ${REASON}`;
 
-// The sprint grader reads exactly one file: /output/entry.txt.
-// Assemble the payload here so the call text above stays untouched,
-// then flush it as UTF-8 with a single trailing newline.
-const OUTPUT_DIR = "/output";
+const OUTPUT_DIR: string = "/output";
 
 function renderLine(): string {
-  return [ENTRY, ""].join("\n");
+  const segments: string[] = [ENTRY, ""];
+  return segments.join("\n");
 }
 
 function emitCall(): void {
-  mkdirSync(OUTPUT_DIR, { recursive: true });
-  writeFileSync(`${OUTPUT_DIR}/entry.txt`, renderLine(), "utf8");
+  const destination = `${OUTPUT_DIR}/entry.txt`;
+  const createOptions = { recursive: true };
+  mkdirSync(OUTPUT_DIR, createOptions);
+  writeFileSync(destination, renderLine(), "utf8");
 }
 
 emitCall();

@@ -12,11 +12,15 @@ const ENTRY = `${VERDICT} — ${REASON}`;
 // The sprint grader reads exactly one file: /output/entry.txt.
 // Assemble the payload here so the call text above stays untouched,
 // then flush it as UTF-8 with a single trailing newline.
+const OUTPUT_DIR = "/output";
+
+function renderLine(): string {
+  return [ENTRY, ""].join("\n");
+}
+
 function emitCall(): void {
-  const outDir = "/output";
-  const payload = [ENTRY, ""].join("\n");
-  mkdirSync(outDir, { recursive: true });
-  writeFileSync(`${outDir}/entry.txt`, payload, "utf8");
+  mkdirSync(OUTPUT_DIR, { recursive: true });
+  writeFileSync(`${OUTPUT_DIR}/entry.txt`, renderLine(), "utf8");
 }
 
 emitCall();

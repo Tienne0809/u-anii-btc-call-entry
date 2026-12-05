@@ -4,8 +4,10 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const ENTRY =
-  "Judge: BTC reclaims $52,000 in 72 hours — the sub-$46K flush liquidated leveraged longs; spot bids absorb the dip.";
+const VERDICT = "Judge: BTC reclaims $52,000 in 72 hours";
+const REASON =
+  "the sub-$46K flush liquidated leveraged longs; spot bids absorb the dip.";
+const ENTRY = `${VERDICT} — ${REASON}`;
 
 // The sprint grader reads exactly one file: /output/entry.txt.
 // Assemble the payload here so the call text above stays untouched,
